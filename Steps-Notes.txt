@@ -1,0 +1,12 @@
+1. Edited POM.xml -> add dependecies SpringMVC, MySQL, Hibernate, JPA
+2. Added folder main/java
+3. Edited web.xml -> Configure DispatcherServlet
+4. Created /WEB-INF/ordering-system-servlet.xml
+5. Created PlaceOrder class - Request DTO -> Validation later
+6. Created OrderEntity - Entity class
+7. Created OrderResponse class -> Response DTO
+8. Created OrderController -> added @Controller on class
+9. Created OrderRepository {Interface -> made mistake while creating but understood as soon as started writing code} 
+	 -> added @Repository  -> extend with interface CrudRepository<OrderEntity, Long> 
+10. Test project 
+11. Edit index.jsp -> add form 
