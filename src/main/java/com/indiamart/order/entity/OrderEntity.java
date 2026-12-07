@@ -6,6 +6,8 @@ import com.indiamart.order.utility.OrderStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -40,6 +42,7 @@ public class OrderEntity {
 	private LocalDate orderDate = LocalDate.now();
 
 	@Column(name = "order_status")
+	@Enumerated(EnumType.STRING)
 	private OrderStatus status;
 
 	public long getOrderId() {

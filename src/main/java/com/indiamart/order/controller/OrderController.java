@@ -13,7 +13,6 @@ import com.indiamart.order.dto.ErrorResponse;
 import com.indiamart.order.dto.OrderResponse;
 import com.indiamart.order.dto.PlaceOrder;
 import com.indiamart.order.service.OrderService;
-import com.indiamart.order.utility.ErrorID;
 
 @Controller
 @RequestMapping("/orders")
@@ -51,6 +50,7 @@ public class OrderController {
 			errorResponse.setErrorMessage(e.getMessage());
 			modelNView.addObject("error", errorResponse);
 			modelNView.setViewName("error-details");
+			return modelNView;
 		}
 		
 		
@@ -63,7 +63,7 @@ public class OrderController {
 	
 	
 	@GetMapping("/trackOrder")	
-	public ModelAndView placeOrder(@RequestParam("orderId") long orderId){
+	public ModelAndView placeOrder(@RequestParam(value = "orderId", required = true) long orderId){
 		
 		ModelAndView modelNView = new ModelAndView();
 		

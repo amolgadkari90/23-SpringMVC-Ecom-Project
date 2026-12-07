@@ -3,6 +3,7 @@ package com.indiamart.order.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.CannotCreateTransactionException;
 
 import com.indiamart.order.dto.OrderResponse;
 import com.indiamart.order.dto.PlaceOrder;
@@ -69,9 +70,18 @@ public class OrderService {
 		orderEntity.setProductQuantity(productQuantity);
 		orderEntity.setStatus(OrderStatus.PLACED);
 		
-		OrderEntity savedOrder = orderRepository.save(orderEntity);
+		
+		
+		OrderEntity savedOrder = null;
+		try {
+			savedOrder = orderRepository.save(orderEntity);
+		} catch (CannotCreateTransactionException e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
 		
 		//System.out.println("OrderService.placeOrder() -> " + savedOrder.getOrderId());
+		
 		
 		if (savedOrder == null) {
 	        throw new UnableToPlaceOrderException("Failed to save order");
@@ -86,6 +96,7 @@ public class OrderService {
 		response.setProductName(savedOrder.getProductName());
 		response.setProductQuantity(savedOrder.getProductQuantity());
 		response.setStatus(savedOrder.getStatus());
+		response.setOrderDate(savedOrder.getOrderDate());
 		
 		
 		return response;
@@ -97,6 +108,12 @@ public class OrderService {
 	}
 
 	public OrderResponse getOrder(long orderId) {
+		
+		System.out.println(orderId);
+		//Validate quantity		
+		if (orderId <= 0) {
+	        throw new OrderNotFoundException("Order not found for Order ID: " + orderId);
+	    }
 
 		OrderEntity savedOrder = orderRepository.findById(orderId)
 				.orElseThrow(() -> new OrderNotFoundException("Order not found for Order ID: " + orderId));
@@ -108,6 +125,7 @@ public class OrderService {
 		response.setProductName(savedOrder.getProductName());
 		response.setProductQuantity(savedOrder.getProductQuantity());
 		response.setStatus(savedOrder.getStatus());
+		response.setOrderDate(savedOrder.getOrderDate());
 
 		return response;
 
